@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Exam</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333333;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #e1e4e8;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            text-align: center;
+            color: #1a202c;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #edf2f7;
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2d3748;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 15px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            background-color: #fafbfc;
+            color: #2d3748;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #3182ce;
+            background-color: #ffffff;
+        }
+
+        .question {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .question-title {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 14px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #4a5568;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .option-label:last-child {
+            margin-bottom: 0;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            accent-color: #2b6cb0;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .submit-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        input[type="submit"] {
+            background-color: #2b6cb0;
+            color: #ffffff;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #2c5282;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Online Examination</h2>
+
+    <form action="ExamServlet" method="post">
+
+        <div class="input-group">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" name="studentName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="question">
+            <span class="question-title">1. HTML stands for?</span>
+            <label class="option-label"><input type="radio" name="q1" value="A"> Hyper Text Markup Language</label>
+            <label class="option-label"><input type="radio" name="q1" value="B"> High Text Machine Language</label>
+            <label class="option-label"><input type="radio" name="q1" value="C"> Hyper Transfer Language</label>
+            <label class="option-label"><input type="radio" name="q1" value="D"> Home Tool Markup Language</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">2. CSS is used for?</span>
+            <label class="option-label"><input type="radio" name="q2" value="A"> Styling</label>
+            <label class="option-label"><input type="radio" name="q2" value="B"> Database</label>
+            <label class="option-label"><input type="radio" name="q2" value="C"> Networking</label>
+            <label class="option-label"><input type="radio" name="q2" value="D"> Compiler</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">3. JavaScript is used for?</span>
+            <label class="option-label"><input type="radio" name="q3" value="A"> Dynamic Web Pages</label>
+            <label class="option-label"><input type="radio" name="q3" value="B"> Database</label>
+            <label class="option-label"><input type="radio" name="q3" value="C"> Operating System</label>
+            <label class="option-label"><input type="radio" name="q3" value="D"> Spreadsheet</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">4. Which tag inserts an image?</span>
+            <label class="option-label"><input type="radio" name="q4" value="A"> &lt;img&gt;</label>
+            <label class="option-label"><input type="radio" name="q4" value="B"> &lt;image&gt;</label>
+            <label class="option-label"><input type="radio" name="q4" value="C"> &lt;pic&gt;</label>
+            <label class="option-label"><input type="radio" name="q4" value="D"> &lt;src&gt;</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">5. Which HTML tag creates a hyperlink?</span>
+            <label class="option-label"><input type="radio" name="q5" value="A"> &lt;a&gt;</label>
+            <label class="option-label"><input type="radio" name="q5" value="B"> &lt;href&gt;</label>
+            <label class="option-label"><input type="radio" name="q5" value="C"> &lt;link&gt;</label>
+            <label class="option-label"><input type="radio" name="q5" value="D"> &lt;url&gt;</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">6. Which CSS property changes text color?</span>
+            <label class="option-label"><input type="radio" name="q6" value="A"> color</label>
+            <label class="option-label"><input type="radio" name="q6" value="B"> font</label>
+            <label class="option-label"><input type="radio" name="q6" value="C"> background</label>
+            <label class="option-label"><input type="radio" name="q6" value="D"> text</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">7. Which CSS property makes text bold?</span>
+            <label class="option-label"><input type="radio" name="q7" value="A"> font-weight</label>
+            <label class="option-label"><input type="radio" name="q7" value="B"> font-style</label>
+            <label class="option-label"><input type="radio" name="q7" value="C"> text-bold</label>
+            <label class="option-label"><input type="radio" name="q7" value="D"> bold</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">8. Which HTML tag creates an unordered list?</span>
+            <label class="option-label"><input type="radio" name="q8" value="A"> &lt;ul&gt;</label>
+            <label class="option-label"><input type="radio" name="q8" value="B"> &lt;ol&gt;</label>
+            <label class="option-label"><input type="radio" name="q8" value="C"> &lt;li&gt;</label>
+            <label class="option-label"><input type="radio" name="q8" value="D"> &lt;list&gt;</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">9. Which JavaScript function displays a popup?</span>
+            <label class="option-label"><input type="radio" name="q9" value="A"> alert()</label>
+            <label class="option-label"><input type="radio" name="q9" value="B"> print()</label>
+            <label class="option-label"><input type="radio" name="q9" value="C"> show()</label>
+            <label class="option-label"><input type="radio" name="q9" value="D"> popup()</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">10. Which HTML attribute gives alternate text?</span>
+            <label class="option-label"><input type="radio" name="q10" value="A"> alt</label>
+            <label class="option-label"><input type="radio" name="q10" value="B"> src</label>
+            <label class="option-label"><input type="radio" name="q10" value="C"> title</label>
+            <label class="option-label"><input type="radio" name="q10" value="D"> text</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">11. Which HTML tag is used for CSS?</span>
+            <label class="option-label"><input type="radio" name="q11" value="A"> &lt;style&gt;</label>
+            <label class="option-label"><input type="radio" name="q11" value="B"> &lt;css&gt;</label>
+            <label class="option-label"><input type="radio" name="q11" value="C"> &lt;script&gt;</label>
+            <label class="option-label"><input type="radio" name="q11" value="D"> &lt;link&gt;</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">12. Which selector is used for an ID?</span>
+            <label class="option-label"><input type="radio" name="q12" value="A"> #id</label>
+            <label class="option-label"><input type="radio" name="q12" value="B"> .id</label>
+            <label class="option-label"><input type="radio" name="q12" value="C"> *id</label>
+            <label class="option-label"><input type="radio" name="q12" value="D"> id</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">13. Which event occurs on mouse click?</span>
+            <label class="option-label"><input type="radio" name="q13" value="A"> onclick</label>
+            <label class="option-label"><input type="radio" name="q13" value="B"> onchange</label>
+            <label class="option-label"><input type="radio" name="q13" value="C"> onload</label>
+            <label class="option-label"><input type="radio" name="q13" value="D"> onfocus</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">14. Which HTML5 element defines a footer?</span>
+            <label class="option-label"><input type="radio" name="q14" value="A"> &lt;footer&gt;</label>
+            <label class="option-label"><input type="radio" name="q14" value="B"> &lt;section&gt;</label>
+            <label class="option-label"><input type="radio" name="q14" value="C"> &lt;bottom&gt;</label>
+            <label class="option-label"><input type="radio" name="q14" value="D"> &lt;foot&gt;</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">15. Which is inside the border?</span>
+            <label class="option-label"><input type="radio" name="q15" value="A"> Padding</label>
+            <label class="option-label"><input type="radio" name="q15" value="B"> Margin</label>
+            <label class="option-label"><input type="radio" name="q15" value="C"> Outline</label>
+            <label class="option-label"><input type="radio" name="q15" value="D"> Gap</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">16. Which JavaScript keyword declares a variable?</span>
+            <label class="option-label"><input type="radio" name="q16" value="A"> var</label>
+            <label class="option-label"><input type="radio" name="q16" value="B"> int</label>
+            <label class="option-label"><input type="radio" name="q16" value="C"> string</label>
+            <label class="option-label"><input type="radio" name="q16" value="D"> variable</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">17. Which HTTP method is secure for sending form data?</span>
+            <label class="option-label"><input type="radio" name="q17" value="A"> POST</label>
+            <label class="option-label"><input type="radio" name="q17" value="B"> GET</label>
+            <label class="option-label"><input type="radio" name="q17" value="C"> FETCH</label>
+            <label class="option-label"><input type="radio" name="q17" value="D"> PUT</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">18. Which SQL command inserts records?</span>
+            <label class="option-label"><input type="radio" name="q18" value="A"> INSERT INTO</label>
+            <label class="option-label"><input type="radio" name="q18" value="B"> UPDATE</label>
+            <label class="option-label"><input type="radio" name="q18" value="C"> SELECT</label>
+            <label class="option-label"><input type="radio" name="q18" value="D"> DELETE</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">19. Which servlet method handles POST requests?</span>
+            <label class="option-label"><input type="radio" name="q19" value="A"> doPost()</label>
+            <label class="option-label"><input type="radio" name="q19" value="B"> doGet()</label>
+            <label class="option-label"><input type="radio" name="q19" value="C"> service()</label>
+            <label class="option-label"><input type="radio" name="q19" value="D"> execute()</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">20. DOM stands for?</span>
+            <label class="option-label"><input type="radio" name="q20" value="A"> Document Object Model</label>
+            <label class="option-label"><input type="radio" name="q20" value="B"> Data Object Model</label>
+            <label class="option-label"><input type="radio" name="q20" value="C"> Dynamic Object Model</label>
+            <label class="option-label"><input type="radio" name="q20" value="D"> Document Order Method</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">21. Which CSS property changes element order in Flexbox?</span>
+            <label class="option-label"><input type="radio" name="q21" value="A"> order</label>
+            <label class="option-label"><input type="radio" name="q21" value="B"> flex</label>
+            <label class="option-label"><input type="radio" name="q21" value="C"> align</label>
+            <label class="option-label"><input type="radio" name="q21" value="D"> justify</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">22. Strict equality operator in JavaScript?</span>
+            <label class="option-label"><input type="radio" name="q22" value="A"> ===</label>
+            <label class="option-label"><input type="radio" name="q22" value="B"> ==</label>
+            <label class="option-label"><input type="radio" name="q22" value="C"> =</label>
+            <label class="option-label"><input type="radio" name="q22" value="D"> !=</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">23. HTML input type for date?</span>
+            <label class="option-label"><input type="radio" name="q23" value="A"> date</label>
+            <label class="option-label"><input type="radio" name="q23" value="B"> time</label>
+            <label class="option-label"><input type="radio" name="q23" value="C"> calendar</label>
+            <label class="option-label"><input type="radio" name="q23" value="D"> datetime</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">24. Which annotation maps a Servlet URL?</span>
+            <label class="option-label"><input type="radio" name="q24" value="A"> @WebServlet</label>
+            <label class="option-label"><input type="radio" name="q24" value="B"> @Controller</label>
+            <label class="option-label"><input type="radio" name="q24" value="C"> @Servlet</label>
+            <label class="option-label"><input type="radio" name="q24" value="D"> @URL</label>
+        </div>
+
+        <div class="question">
+            <span class="question-title">25. Which JDBC object executes parameterized queries?</span>
+            <label class="option-label"><input type="radio" name="q25" value="A"> PreparedStatement</label>
+            <label class="option-label"><input type="radio" name="q25" value="B"> Statement</label>
+            <label class="option-label"><input type="radio" name="q25" value="C"> Connection</label>
+            <label class="option-label"><input type="radio" name="q25" value="D"> ResultSet</label>
+        </div>
+
+        <div class="submit-container">
+            <input type="submit" value="Submit Exam">
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
